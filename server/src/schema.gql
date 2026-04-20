@@ -1,0 +1,143 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Borrow_requestModel {
+  id: Int!
+  plate: String!
+  reason: String!
+  requestedByName: String!
+  requestedByUid: Float!
+  status: String!
+  type: String!
+  vehicleId: Int!
+  vehicleName: String!
+}
+
+type UserModel {
+  id: Int!
+  fullName: String!
+  shortName: String!
+  email: String!
+  password: String!
+  phone: String!
+  avatar: String!
+  birth: String!
+  role: String!
+  position: String!
+}
+
+type VehicleModel {
+  id: Int!
+  type: String!
+  status: String!
+  plate: String!
+  name: String!
+  imageUrl: String!
+  fuelLevel: String!
+  currentKm: String!
+  cleanStatus: String!
+  borrowedReason: String!
+  borrowedByName: String!
+  borrowedById: String!
+}
+
+type Query {
+  users: [UserModel!]!
+  user(id: Int!): UserModel!
+  vehicles: [VehicleModel!]!
+  vehicle(id: Int!): VehicleModel!
+  borrow_requests: [Borrow_requestModel!]!
+  borrow_request(id: Int!): Borrow_requestModel!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): UserModel!
+  updateUser(input: UpdateUserInput!): UserModel!
+  deleteUser(id: Int!): Boolean!
+  createVehicle(input: CreateVehicleInput!): VehicleModel!
+  updateVehicle(input: UpdateVehicleInput!): VehicleModel!
+  deleteVehicle(id: Int!): Boolean!
+  createBorrow_request(input: CreateBorrow_requestInput!): Borrow_requestModel!
+  updateBorrow_request(id: Int!, input: UpdateBorrow_requestInput!): Borrow_requestModel!
+  deleteBorrow_request(id: Int!): Borrow_requestModel!
+}
+
+input CreateUserInput {
+  id: Float
+  fullName: String
+  shortName: String
+  email: String
+  password: String
+  phone: String
+  avatar: String
+  birth: String
+  role: String
+  position: String
+}
+
+input UpdateUserInput {
+  id: Int!
+  fullName: String
+  shortName: String
+  email: String
+  password: String
+  phone: String
+  avatar: String
+  birth: String
+  role: String
+  position: String
+}
+
+input CreateVehicleInput {
+  type: String
+  status: String
+  plate: String
+  name: String
+  imageUrl: String
+  fuelLevel: String
+  currentKm: String
+  cleanStatus: String
+  borrowedReason: String
+  borrowedByName: String
+  borrowedById: String
+}
+
+input UpdateVehicleInput {
+  type: String
+  status: String
+  plate: String
+  name: String
+  imageUrl: String
+  fuelLevel: String
+  currentKm: String
+  cleanStatus: String
+  borrowedReason: String
+  borrowedByName: String
+  borrowedById: String
+  id: Int!
+}
+
+input CreateBorrow_requestInput {
+  id: Float
+  plate: String
+  reason: String
+  requestedByName: String
+  requestedByUid: Float
+  status: String
+  type: String
+  vehicleId: Float
+  vehicleName: String
+}
+
+input UpdateBorrow_requestInput {
+  id: Int!
+  plate: String
+  reason: String
+  requestedByName: String
+  requestedByUid: Float
+  status: String
+  type: String
+  vehicleId: Float
+  vehicleName: String
+}
