@@ -1,12 +1,12 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-local';
-import { AuthPassportService } from './AuthPassport.service';
+import { AuthPassportService } from '../AuthPassport.service';
 
 @Injectable()
-export class RegisterLocalStrategy extends PassportStrategy(
+export class LoginLocalStrategy extends PassportStrategy(
   Strategy,
-  'register.local',
+  'login.local',
 ) {
   constructor(private authPassportService: AuthPassportService) {
     super({
@@ -16,13 +16,12 @@ export class RegisterLocalStrategy extends PassportStrategy(
   }
 
   async validate(email: string, password: string): Promise<any> {
-    console.log(email)
-    const account = await this.authPassportService.validateRegister(
+    const account = await this.authPassportService.validateLogin(
       email,
       password,
     );
     if (!account) {
-      throw new UnauthorizedException('Account already exists !');
+      throw new UnauthorizedException('Tài khoản không tồn tại!');
     }
     return account;
   }

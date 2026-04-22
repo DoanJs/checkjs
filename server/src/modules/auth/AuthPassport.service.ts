@@ -8,7 +8,7 @@ import { Repository } from 'typeorm';
 import { UserEntity } from '../user/entities/user.entity';
 import { buildPermissionsFromRoles } from './authorization/rbac.helper';
 import { Role } from './authorization/role.enum';
-import { AccessTokenType } from './type/accessToken.type';
+import { AccessTokenType } from './authentication/type/accessToken.type';
 
 @Injectable()
 export class AuthPassportService {

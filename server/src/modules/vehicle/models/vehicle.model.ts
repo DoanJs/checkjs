@@ -24,7 +24,7 @@ export class VehicleModel {
   fuelLevel: string;
 
   @Field()
-  currentKm: string;
+  currentKm: number;
 
   @Field()
   cleanStatus: string;

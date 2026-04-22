@@ -1,9 +1,9 @@
 import { Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { AuthPassportService } from './AuthPassport.service';
-import { LoginAuthGuard } from './Login.Guard';
-import { RegisterAuthGuard } from './Register.Guard';
-import { AccessTokenType } from './type/accessToken.type';
+import { LoginAuthGuard } from './authentication/Login.Guard';
+import { RegisterAuthGuard } from './authentication/Register.Guard';
+import { AccessTokenType } from './authentication/type/accessToken.type';
 
 @Controller()
 export class AuthPassportController {

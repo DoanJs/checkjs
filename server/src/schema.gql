@@ -2,16 +2,10 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
-type Borrow_requestModel {
-  id: Int!
-  plate: String!
-  reason: String!
-  requestedByName: String!
-  requestedByUid: Float!
-  status: String!
-  type: String!
-  vehicleId: Int!
-  vehicleName: String!
+type SubmitBorrowRequestResponse {
+  success: Boolean!
+  message: String!
+  requestId: Float
 }
 
 type UserModel {
@@ -35,7 +29,7 @@ type VehicleModel {
   name: String!
   imageUrl: String!
   fuelLevel: String!
-  currentKm: String!
+  currentKm: Float!
   cleanStatus: String!
   borrowedReason: String!
   borrowedByName: String!
@@ -47,8 +41,6 @@ type Query {
   user(id: Int!): UserModel!
   vehicles: [VehicleModel!]!
   vehicle(id: Int!): VehicleModel!
-  borrow_requests: [Borrow_requestModel!]!
-  borrow_request(id: Int!): Borrow_requestModel!
 }
 
 type Mutation {
@@ -58,9 +50,7 @@ type Mutation {
   createVehicle(input: CreateVehicleInput!): VehicleModel!
   updateVehicle(input: UpdateVehicleInput!): VehicleModel!
   deleteVehicle(id: Int!): Boolean!
-  createBorrow_request(input: CreateBorrow_requestInput!): Borrow_requestModel!
-  updateBorrow_request(id: Int!, input: UpdateBorrow_requestInput!): Borrow_requestModel!
-  deleteBorrow_request(id: Int!): Borrow_requestModel!
+  submitBorrowRequest(input: SubmitBorrowRequestInput!): SubmitBorrowRequestResponse!
 }
 
 input CreateUserInput {
@@ -96,7 +86,7 @@ input CreateVehicleInput {
   name: String
   imageUrl: String
   fuelLevel: String
-  currentKm: String
+  currentKm: Float
   cleanStatus: String
   borrowedReason: String
   borrowedByName: String
@@ -110,7 +100,7 @@ input UpdateVehicleInput {
   name: String
   imageUrl: String
   fuelLevel: String
-  currentKm: String
+  currentKm: Float
   cleanStatus: String
   borrowedReason: String
   borrowedByName: String
@@ -118,26 +108,7 @@ input UpdateVehicleInput {
   id: Int!
 }
 
-input CreateBorrow_requestInput {
-  id: Float
-  plate: String
-  reason: String
-  requestedByName: String
-  requestedByUid: Float
-  status: String
-  type: String
-  vehicleId: Float
-  vehicleName: String
-}
-
-input UpdateBorrow_requestInput {
-  id: Int!
-  plate: String
-  reason: String
-  requestedByName: String
-  requestedByUid: Float
-  status: String
-  type: String
-  vehicleId: Float
-  vehicleName: String
+input SubmitBorrowRequestInput {
+  vehicleId: Int!
+  reason: String!
 }

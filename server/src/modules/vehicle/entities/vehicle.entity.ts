@@ -24,7 +24,7 @@ export class VehicleEntity {
   fuelLevel: string;
 
   @Column({ type: 'int' })
-  currentKm: string;
+  currentKm: number;
 
   @Column({ type: 'nvarchar', length: 150 })
   cleanStatus: string;

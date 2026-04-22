@@ -4,8 +4,11 @@ import { UpdateVehicleInput } from './inputs/update-vehicle.input';
 import { VehicleMapper } from './mappers/vehicle.mapper';
 import { VehicleModel } from './models/vehicle.model';
 import { VehicleService } from './vehicle.service';
+import { UseGuards } from '@nestjs/common';
+import { GraphQLGuard } from '../auth/authentication/GraphQL.Guard';
 
 @Resolver(() => VehicleModel)
+@UseGuards(GraphQLGuard)
 export class VehicleResolver {
   constructor(private readonly vehicleService: VehicleService) {}
 

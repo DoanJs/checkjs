@@ -21,10 +21,12 @@ export class CreateVehicleInput {
   fuelLevel: string;
 
   @Field({ nullable: true })
-  currentKm: string;
+  currentKm: number;
 
   @Field({ nullable: true })
   cleanStatus: string;
+
+  // -------------------------------------
 
   @Field({ nullable: true })
   borrowedReason: string;

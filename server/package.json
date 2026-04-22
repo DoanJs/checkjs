@@ -33,6 +33,7 @@
     "@nestjs/platform-express": "^9.0.0",
     "@nestjs/typeorm": "^11.0.1",
     "apollo-server-express": "^3.13.0",
+    "class-validator": "^0.15.1",
     "crypto-js": "^4.2.0",
     "dotenv": "^17.4.2",
     "graphql": "^16.13.2",

@@ -4,8 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from '../user/entities/user.entity';
 import { AuthPassportController } from './AuthPassport.controller';
 import { AuthPassportService } from './AuthPassport.service';
-import { LoginLocalStrategy } from './LoginLocal.strategy';
-import { RegisterLocalStrategy } from './RegisterLocal.strategy';
+import { LoginLocalStrategy } from './authentication/LoginLocal.strategy';
+import { RegisterLocalStrategy } from './authentication/RegisterLocal.strategy';
 import { PermissionsGuard } from './authorization/permissions.guard';
 import { RolesGuard } from './authorization/roles.guard';
 
@@ -24,6 +24,6 @@ import { RolesGuard } from './authorization/roles.guard';
     RolesGuard,
     PermissionsGuard,
   ],
-  exports: [AuthPassportService, RolesGuard, PermissionsGuard],
+  exports: [AuthPassportService, RolesGuard, PermissionsGuard, JwtModule],
 })
 export class AuthPassportModule {}
